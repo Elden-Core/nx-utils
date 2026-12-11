@@ -20,7 +20,7 @@
     "outDir": "../../dist/packages/nx-utils",
     "rootDir": ".",
     "noUncheckedSideEffectImports": false,
-    "types": ["*"],
+    "types": ["node", "jest"],
     "esModuleInterop": false,
     "ignoreDeprecations": "6.0"
   },
