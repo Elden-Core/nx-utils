@@ -22,7 +22,7 @@ node_modules
 
 export default async function generator(
   tree: Tree,
-  options: SetupDockerGeneratorSchema
+  options: SetupDockerGeneratorSchema,
 ): Promise<void> {
   const project = readProjectConfiguration(tree, options.project);
   const projectRoot = project.root;
@@ -38,7 +38,7 @@ export default async function generator(
       tmpl: '',
       projectName: options.project,
       port,
-    }
+    },
   );
 
   if (!tree.exists('.dockerignore')) {
@@ -63,6 +63,6 @@ export default async function generator(
   logger.info(`Generated Dockerfile at ${dockerDir}/Dockerfile`);
   logger.info(`Added docker-build target to project "${options.project}"`);
   logger.info(
-    `Run: nx docker-build ${options.project}  (after nx build ${options.project})`
+    `Run: nx docker-build ${options.project}  (after nx build ${options.project})`,
   );
 }

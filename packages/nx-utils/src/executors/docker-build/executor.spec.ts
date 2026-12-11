@@ -77,13 +77,21 @@ describe('docker-build executor', () => {
     });
 
     it('prefixes registry when provided', async () => {
-      await executor({ registry: 'registry.example.com' }, makeContext('my-api'));
+      await executor(
+        { registry: 'registry.example.com' },
+        makeContext('my-api'),
+      );
       const [, args] = mockSpawn.mock.calls[0];
-      expect(args[args.indexOf('--tag') + 1]).toBe('registry.example.com/my-api:latest');
+      expect(args[args.indexOf('--tag') + 1]).toBe(
+        'registry.example.com/my-api:latest',
+      );
     });
 
     it('uses custom imageName', async () => {
-      await executor({ imageName: 'custom-image', tag: 'prod' }, makeContext('my-api'));
+      await executor(
+        { imageName: 'custom-image', tag: 'prod' },
+        makeContext('my-api'),
+      );
       const [, args] = mockSpawn.mock.calls[0];
       expect(args[args.indexOf('--tag') + 1]).toBe('custom-image:prod');
     });
@@ -96,7 +104,10 @@ describe('docker-build executor', () => {
     });
 
     it('uses custom dockerfile path', async () => {
-      await executor({ dockerfile: 'custom/Dockerfile' }, makeContext('my-api'));
+      await executor(
+        { dockerfile: 'custom/Dockerfile' },
+        makeContext('my-api'),
+      );
       const [, args] = mockSpawn.mock.calls[0];
       const fileIdx = args.indexOf('--file');
       expect(args[fileIdx + 1]).toContain('custom/Dockerfile');
@@ -110,7 +121,10 @@ describe('docker-build executor', () => {
     });
 
     it('appends --build-arg for each entry', async () => {
-      await executor({ buildArgs: { NODE_ENV: 'production', PORT: '3000' } }, makeContext('my-api'));
+      await executor(
+        { buildArgs: { NODE_ENV: 'production', PORT: '3000' } },
+        makeContext('my-api'),
+      );
       const [, args] = mockSpawn.mock.calls[0];
       expect(args).toContain('--build-arg');
       expect(args).toContain('NODE_ENV=production');
@@ -118,7 +132,10 @@ describe('docker-build executor', () => {
     });
 
     it('appends --label for each entry', async () => {
-      await executor({ labels: { version: '1.0', team: 'backend' } }, makeContext('my-api'));
+      await executor(
+        { labels: { version: '1.0', team: 'backend' } },
+        makeContext('my-api'),
+      );
       const [, args] = mockSpawn.mock.calls[0];
       expect(args).toContain('--label');
       expect(args).toContain('version=1.0');
@@ -140,7 +157,9 @@ describe('docker-build executor', () => {
     });
 
     it('returns failure when spawn emits an error event', async () => {
-      mockSpawn.mockReturnValue(makeErrorProcess(new Error('ENOENT')) as ChildProcess);
+      mockSpawn.mockReturnValue(
+        makeErrorProcess(new Error('ENOENT')) as ChildProcess,
+      );
       const result = await executor({}, makeContext('my-api'));
       expect(result).toEqual({ success: false });
     });

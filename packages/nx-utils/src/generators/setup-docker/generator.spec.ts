@@ -1,4 +1,8 @@
-import { Tree, addProjectConfiguration, readProjectConfiguration } from '@nx/devkit';
+import {
+  Tree,
+  addProjectConfiguration,
+  readProjectConfiguration,
+} from '@nx/devkit';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 import generator from './generator';
 
@@ -81,21 +85,30 @@ describe('setup-docker generator', () => {
     it('Dockerfile uses nginx:1.27-alpine', async () => {
       addProject(tree, 'my-frontend', 'apps/my-frontend');
       await generator(tree, { project: 'my-frontend', appType: 'nginx' });
-      const content = tree.read('apps/my-frontend/src/docker/Dockerfile', 'utf-8');
+      const content = tree.read(
+        'apps/my-frontend/src/docker/Dockerfile',
+        'utf-8',
+      );
       expect(content).toContain('nginx:1.27-alpine');
     });
 
     it('defaults port to 80 for nginx', async () => {
       addProject(tree, 'my-frontend', 'apps/my-frontend');
       await generator(tree, { project: 'my-frontend', appType: 'nginx' });
-      const content = tree.read('apps/my-frontend/src/docker/Dockerfile', 'utf-8');
+      const content = tree.read(
+        'apps/my-frontend/src/docker/Dockerfile',
+        'utf-8',
+      );
       expect(content).toContain('EXPOSE 80');
     });
 
     it('nginx.conf contains SPA fallback rule', async () => {
       addProject(tree, 'my-frontend', 'apps/my-frontend');
       await generator(tree, { project: 'my-frontend', appType: 'nginx' });
-      const content = tree.read('apps/my-frontend/src/docker/nginx.conf', 'utf-8');
+      const content = tree.read(
+        'apps/my-frontend/src/docker/nginx.conf',
+        'utf-8',
+      );
       expect(content).toContain('try_files');
       expect(content).toContain('/index.html');
     });
@@ -111,7 +124,9 @@ describe('setup-docker generator', () => {
     it('docker-build target uses the nx-utils executor', async () => {
       await generator(tree, { project: 'my-api', appType: 'node' });
       const config = readProjectConfiguration(tree, 'my-api');
-      expect(config.targets?.['docker-build']?.executor).toBe('@elden-core/nx-utils:docker-build');
+      expect(config.targets?.['docker-build']?.executor).toBe(
+        '@elden-core/nx-utils:docker-build',
+      );
     });
 
     it('docker-build target depends on build', async () => {
@@ -121,15 +136,23 @@ describe('setup-docker generator', () => {
     });
 
     it('includes registry in target options when provided', async () => {
-      await generator(tree, { project: 'my-api', appType: 'node', registry: 'registry.example.com' });
+      await generator(tree, {
+        project: 'my-api',
+        appType: 'node',
+        registry: 'registry.example.com',
+      });
       const config = readProjectConfiguration(tree, 'my-api');
-      expect(config.targets?.['docker-build']?.options?.registry).toBe('registry.example.com');
+      expect(config.targets?.['docker-build']?.options?.registry).toBe(
+        'registry.example.com',
+      );
     });
 
     it('omits registry from target options when not provided', async () => {
       await generator(tree, { project: 'my-api', appType: 'node' });
       const config = readProjectConfiguration(tree, 'my-api');
-      expect(config.targets?.['docker-build']?.options?.registry).toBeUndefined();
+      expect(
+        config.targets?.['docker-build']?.options?.registry,
+      ).toBeUndefined();
     });
 
     it('preserves existing targets', async () => {

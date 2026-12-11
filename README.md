@@ -4,9 +4,9 @@ NX plugin workspace for [EldenCore](https://elden-core.fr). Contains reusable NX
 
 ## Packages
 
-| Package | Version | Description |
-|---|---|---|
-| [`@elden-core/nx-utils`](packages/nx-utils) | 0.1.0 | Docker & Kubernetes executors/generators |
+| Package                                     | Version | Description                              |
+| ------------------------------------------- | ------- | ---------------------------------------- |
+| [`@elden-core/nx-utils`](packages/nx-utils) | 0.1.0   | Docker & Kubernetes executors/generators |
 
 ---
 
@@ -44,17 +44,17 @@ Builds a Docker image for any NX project using its `src/docker/Dockerfile`. The 
 
 **Options**
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `registry` | `string` | — | Docker registry host |
-| `imageName` | `string` | project name | Image name |
-| `tag` | `string` | `latest` | Image tag |
-| `dockerfile` | `string` | `{projectRoot}/src/docker/Dockerfile` | Path to Dockerfile (workspace-relative) |
-| `context` | `string` | `.` | Build context (workspace-relative) |
-| `buildArgs` | `object` | — | Key/value `--build-arg` entries |
-| `labels` | `object` | — | Key/value `--label` entries |
-| `platform` | `string` | — | Target platform, e.g. `linux/amd64` |
-| `push` | `boolean` | `false` | Push image after a successful build |
+| Option       | Type      | Default                               | Description                             |
+| ------------ | --------- | ------------------------------------- | --------------------------------------- |
+| `registry`   | `string`  | —                                     | Docker registry host                    |
+| `imageName`  | `string`  | project name                          | Image name                              |
+| `tag`        | `string`  | `latest`                              | Image tag                               |
+| `dockerfile` | `string`  | `{projectRoot}/src/docker/Dockerfile` | Path to Dockerfile (workspace-relative) |
+| `context`    | `string`  | `.`                                   | Build context (workspace-relative)      |
+| `buildArgs`  | `object`  | —                                     | Key/value `--build-arg` entries         |
+| `labels`     | `object`  | —                                     | Key/value `--label` entries             |
+| `platform`   | `string`  | —                                     | Target platform, e.g. `linux/amd64`     |
+| `push`       | `boolean` | `false`                               | Push image after a successful build     |
 
 **Usage**
 
@@ -82,12 +82,12 @@ nx g @elden-core/nx-utils:setup-docker \
 
 **Options**
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `project` | `string` | — | NX project name (**required**) |
-| `appType` | `node \| nextjs \| nginx` | `node` | Selects the Dockerfile template |
-| `port` | `number` | `3000` (`80` for nginx) | Exposed port |
-| `registry` | `string` | — | Pre-fills the `docker-build` target's registry option |
+| Option     | Type                      | Default                 | Description                                           |
+| ---------- | ------------------------- | ----------------------- | ----------------------------------------------------- |
+| `project`  | `string`                  | —                       | NX project name (**required**)                        |
+| `appType`  | `node \| nextjs \| nginx` | `node`                  | Selects the Dockerfile template                       |
+| `port`     | `number`                  | `3000` (`80` for nginx) | Exposed port                                          |
+| `registry` | `string`                  | —                       | Pre-fills the `docker-build` target's registry option |
 
 **Generated files**
 
@@ -101,11 +101,11 @@ nx g @elden-core/nx-utils:setup-docker \
 
 **App type templates**
 
-| `appType` | Base image | Expects NX output at |
-|---|---|---|
-| `node` | `node:24-alpine` | `dist/apps/{project}/` |
-| `nextjs` | `node:24-alpine` | `apps/{project}/.next/standalone/` |
-| `nginx` | `nginx:1.27-alpine` | `dist/apps/{project}/` |
+| `appType` | Base image          | Expects NX output at               |
+| --------- | ------------------- | ---------------------------------- |
+| `node`    | `node:24-alpine`    | `dist/apps/{project}/`             |
+| `nextjs`  | `node:24-alpine`    | `apps/{project}/.next/standalone/` |
+| `nginx`   | `nginx:1.27-alpine` | `dist/apps/{project}/`             |
 
 > **Note:** Build the project before running docker-build:
 > `nx build my-api && nx docker-build my-api`
@@ -127,17 +127,17 @@ nx g @elden-core/nx-utils:setup-kube \
 
 **Options**
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `project` | `string` | — | NX project name (**required**) |
-| `namespace` | `string` | — | Kubernetes namespace (**required**) |
-| `registry` | `string` | — | Docker registry host (**required**) |
-| `imageName` | `string` | project name | Image name in the Deployment |
-| `port` | `number` | `3000` | Container port |
-| `replicas` | `number` | `1` | Initial replica count |
-| `withIngress` | `boolean` | `true` | Generate `ingress.yaml` |
-| `ingressHost` | `string` | `{project}.elden-core.fr` | Ingress hostname |
-| `withTls` | `boolean` | `false` | Add cert-manager TLS annotations |
+| Option        | Type      | Default                   | Description                         |
+| ------------- | --------- | ------------------------- | ----------------------------------- |
+| `project`     | `string`  | —                         | NX project name (**required**)      |
+| `namespace`   | `string`  | —                         | Kubernetes namespace (**required**) |
+| `registry`    | `string`  | —                         | Docker registry host (**required**) |
+| `imageName`   | `string`  | project name              | Image name in the Deployment        |
+| `port`        | `number`  | `3000`                    | Container port                      |
+| `replicas`    | `number`  | `1`                       | Initial replica count               |
+| `withIngress` | `boolean` | `true`                    | Generate `ingress.yaml`             |
+| `ingressHost` | `string`  | `{project}.elden-core.fr` | Ingress hostname                    |
+| `withTls`     | `boolean` | `false`                   | Add cert-manager TLS annotations    |
 
 **Generated files**
 
@@ -193,9 +193,9 @@ npx nx publish nx-utils
 
 The GitHub Actions pipeline at `.github/workflows/ci.yml` runs on every push and pull request:
 
-| Job | Trigger | Steps |
-|---|---|---|
-| `ci` | push + PR | format-check → lint → typecheck → build → test |
-| `publish` | push to `main` only | build → `npm publish dist/packages/nx-utils` |
+| Job       | Trigger             | Steps                                          |
+| --------- | ------------------- | ---------------------------------------------- |
+| `ci`      | push + PR           | format-check → lint → typecheck → build → test |
+| `publish` | push to `main` only | build → `npm publish dist/packages/nx-utils`   |
 
 Publishing requires a `NPM_TOKEN` secret configured in the repository settings.
