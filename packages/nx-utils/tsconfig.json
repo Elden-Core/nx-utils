@@ -6,8 +6,8 @@
     "importHelpers": true,
     "isolatedModules": true,
     "lib": ["es2022"],
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "node16",
+    "moduleResolution": "node16",
     "noEmitOnError": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
@@ -19,10 +19,7 @@
     "target": "es2022",
     "outDir": "../../dist/packages/nx-utils",
     "rootDir": ".",
-    "noUncheckedSideEffectImports": false,
-    "types": ["node", "jest"],
-    "esModuleInterop": false,
-    "ignoreDeprecations": "6.0"
+    "types": ["node", "jest"]
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
