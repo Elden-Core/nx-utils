@@ -23,6 +23,11 @@
             "output": "src"
           },
           {
+            "glob": "**/*.d.ts",
+            "input": "packages/nx-utils/src",
+            "output": "src"
+          },
+          {
             "glob": "executors.json",
             "input": "packages/nx-utils",
             "output": "."
