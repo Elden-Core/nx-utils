@@ -8,7 +8,8 @@
 // Formatting is not ESLint's job here. Prettier owns it through `nx format`, and
 // the recommended set carries no formatting rules, so the two do not overlap.
 //
-// No rule is relaxed. The three specs pass the recommended set as it stands, so
+// One rule is turned off, and only because TypeScript already owns it. Nothing
+// else is relaxed: the three specs pass the recommended set as it stands, so
 // pre-disabling anything would only guarantee nobody is told when that changes.
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';

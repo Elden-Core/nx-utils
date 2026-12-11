@@ -34,8 +34,14 @@ jobs:
       - name: Format check
         run: npx nx format:check
 
-      - name: Lint
+      - name: Lint projects
         run: npx nx run-many -t lint --all
+
+      # The workspace-level .mjs scripts sit outside any Nx project, so no lint
+      # target covers them. See eslint.config.mjs at the root for why they are
+      # worth checking and what to do if a regeneration conflicts.
+      - name: Lint workspace scripts
+        run: npx eslint .
 
       - name: Typecheck
         run: npx nx run-many -t typecheck --all
