@@ -1,12 +1,20 @@
 # nx-utils
 
-NX plugin workspace for [EldenCore](https://elden-core.fr). Contains reusable NX executors and generators that power the deployment toolchain of the `vesta` monorepo.
+NX plugin workspace for [EldenCore](https://elden-core.fr). Contains reusable NX executors and generators that power the deployment toolchain of the `novokos` monorepo.
 
 ## Packages
 
 | Package                                     | Version | Description                              |
 | ------------------------------------------- | ------- | ---------------------------------------- |
-| [`@elden-core/nx-utils`](packages/nx-utils) | 0.1.0   | Docker & Kubernetes executors/generators |
+| [`@elden-core/nx-utils`](packages/nx-utils) | 0.2.0   | Docker & Kubernetes executors/generators |
+
+## NX compatibility
+
+`@elden-core/nx-utils` declares `nx` and `@nx/devkit` as peer dependencies in the range `>=22.0.0 <26.0.0`, so a consuming workspace supplies its own. The range spans NX 22 through 25 because the plugin only touches devkit APIs that no NX 23, 24 or 25 breaking-change list mentions.
+
+The lower bound stays at 22 deliberately: `novokos` has not migrated yet, and raising the floor would block it at install time. It will tighten once every consumer is on 24 or later.
+
+Only the lower bound is tested by hand today. There is no CI job pinning the floor version, so treat 22 as supported-by-inspection rather than supported-by-test.
 
 ---
 
