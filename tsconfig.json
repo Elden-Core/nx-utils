@@ -2,7 +2,8 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": [
-    { "path": "./packages/nx-utils" }
-  ]
+  "references": [{ "path": "./packages/nx-utils" }],
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0"
+  }
 }

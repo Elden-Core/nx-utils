@@ -17,7 +17,11 @@
     "strict": true,
     "target": "es2022",
     "outDir": "../../dist/packages/nx-utils",
-    "rootDir": "."
+    "rootDir": ".",
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
