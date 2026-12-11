@@ -1,9 +1,5 @@
 {
-  "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": [{ "path": "./packages/nx-utils" }],
-  "compilerOptions": {
-    "ignoreDeprecations": "6.0"
-  }
+  "references": [{ "path": "./packages/nx-utils" }]
 }
