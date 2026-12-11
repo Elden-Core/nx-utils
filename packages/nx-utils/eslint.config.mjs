@@ -7,33 +7,30 @@
 //
 // Formatting is not ESLint's job here. Prettier owns it through `nx format`, and
 // the recommended set carries no formatting rules, so the two do not overlap.
+//
+// No rule is relaxed. The three specs pass the recommended set as it stands, so
+// pre-disabling anything would only guarantee nobody is told when that changes.
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist/**', 'out-tsc/**', 'eslint.config.mjs', 'jest.config.js'],
+    // jest.config.js is CommonJS, and the recommended set applies browser-ish
+    // globals to .js, so `module.exports` trips no-undef. Nothing else in the
+    // package needs excluding: build output goes to the workspace root
+    // dist/packages/nx-utils, which `eslint .` never walks into from here.
+    ignores: ['jest.config.js'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    // The executor and the generators intentionally talk to child_process and
-    // the Nx devkit Tree, both of which are typed loosely at the boundary.
     files: ['**/*.ts'],
     rules: {
-      // TypeScript already reports unused locals through the typecheck target,
-      // so leaving this on would double-report the same finding.
+      // TypeScript owns the unused-symbol family through the typecheck target:
+      // noUnusedLocals covers locals and imports, noUnusedParameters covers
+      // parameters. Both are set in tsconfig.json, so leaving this rule on
+      // would double-report every finding.
       '@typescript-eslint/no-unused-vars': 'off',
-    },
-  },
-  {
-    // Specs mock child_process and the devkit logger, which needs `any` casts
-    // and empty mock implementations.
-    files: ['**/*.spec.ts'],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-non-null-assertion': 'off',
-      '@typescript-eslint/no-empty-function': 'off',
     },
   },
 );
