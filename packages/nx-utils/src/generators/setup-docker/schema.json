@@ -22,7 +22,10 @@
         "message": "What type of application is this?",
         "type": "list",
         "items": [
-          { "value": "node", "label": "Node.js (NestJS / Express — bundled output)" },
+          {
+            "value": "node",
+            "label": "Node.js (NestJS / Express — bundled output)"
+          },
           { "value": "nextjs", "label": "Next.js (standalone output mode)" },
           { "value": "nginx", "label": "Nginx (static frontend from dist/)" }
         ]

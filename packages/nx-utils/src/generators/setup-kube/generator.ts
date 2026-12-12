@@ -10,7 +10,7 @@ import { SetupKubeGeneratorSchema } from './schema.d';
 
 export default async function generator(
   tree: Tree,
-  options: SetupKubeGeneratorSchema
+  options: SetupKubeGeneratorSchema,
 ): Promise<void> {
   const project = readProjectConfiguration(tree, options.project);
   const projectRoot = project.root;
@@ -49,5 +49,7 @@ export default async function generator(
     logger.info(`  - ingress.yaml     (host: ${templateVars.ingressHost})`);
   }
   logger.info(`Image reference: ${options.registry}/${imageName}:latest`);
-  logger.info('Tip: commit the manifests and let your GitOps pipeline apply them.');
+  logger.info(
+    'Tip: commit the manifests and let your GitOps pipeline apply them.',
+  );
 }

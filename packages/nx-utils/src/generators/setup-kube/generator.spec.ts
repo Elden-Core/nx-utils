@@ -54,50 +54,74 @@ describe('setup-kube generator', () => {
   describe('deployment.yaml content', () => {
     it('sets the project name in metadata and selector', async () => {
       await generator(tree, BASE_OPTIONS);
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('name: my-api');
       expect(content).toContain('app: my-api');
     });
 
     it('sets the correct namespace', async () => {
       await generator(tree, BASE_OPTIONS);
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('namespace: production');
     });
 
     it('uses the default replica count of 1', async () => {
       await generator(tree, BASE_OPTIONS);
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('replicas: 1');
     });
 
     it('uses a custom replica count', async () => {
       await generator(tree, { ...BASE_OPTIONS, replicas: 3 });
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('replicas: 3');
     });
 
     it('builds the image reference from registry and project name', async () => {
       await generator(tree, BASE_OPTIONS);
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('registry.example.com/my-api:latest');
     });
 
     it('uses a custom imageName when provided', async () => {
       await generator(tree, { ...BASE_OPTIONS, imageName: 'custom-image' });
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('registry.example.com/custom-image:latest');
     });
 
     it('exposes the correct container port (default 3000)', async () => {
       await generator(tree, BASE_OPTIONS);
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('containerPort: 3000');
     });
 
     it('exposes a custom container port', async () => {
       await generator(tree, { ...BASE_OPTIONS, port: 8080 });
-      const content = tree.read('apps/my-api/src/kube/deployment.yaml', 'utf-8');
+      const content = tree.read(
+        'apps/my-api/src/kube/deployment.yaml',
+        'utf-8',
+      );
       expect(content).toContain('containerPort: 8080');
     });
   });
@@ -119,14 +143,20 @@ describe('setup-kube generator', () => {
 
   describe('ingress.yaml content', () => {
     it('sets project name and namespace', async () => {
-      await generator(tree, { ...BASE_OPTIONS, ingressHost: 'api.example.com' });
+      await generator(tree, {
+        ...BASE_OPTIONS,
+        ingressHost: 'api.example.com',
+      });
       const content = tree.read('apps/my-api/src/kube/ingress.yaml', 'utf-8');
       expect(content).toContain('name: my-api');
       expect(content).toContain('namespace: production');
     });
 
     it('uses the provided ingressHost', async () => {
-      await generator(tree, { ...BASE_OPTIONS, ingressHost: 'api.example.com' });
+      await generator(tree, {
+        ...BASE_OPTIONS,
+        ingressHost: 'api.example.com',
+      });
       const content = tree.read('apps/my-api/src/kube/ingress.yaml', 'utf-8');
       expect(content).toContain('host: api.example.com');
     });

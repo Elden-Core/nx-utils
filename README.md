@@ -1,12 +1,20 @@
 # nx-utils
 
-NX plugin workspace for [EldenCore](https://elden-core.fr). Contains reusable NX executors and generators that power the deployment toolchain of the `vesta` monorepo.
+NX plugin workspace for [EldenCore](https://elden-core.fr). Contains reusable NX executors and generators that power the deployment toolchain of the `novokos` monorepo.
 
 ## Packages
 
-| Package | Version | Description |
-|---|---|---|
-| [`@elden-core/nx-utils`](packages/nx-utils) | 0.1.0 | Docker & Kubernetes executors/generators |
+| Package                                     | Version | Description                              |
+| ------------------------------------------- | ------- | ---------------------------------------- |
+| [`@elden-core/nx-utils`](packages/nx-utils) | 0.2.0   | Docker & Kubernetes executors/generators |
+
+## NX compatibility
+
+`@elden-core/nx-utils` declares `nx` and `@nx/devkit` as peer dependencies in the range `>=22.0.0 <26.0.0`, so a consuming workspace supplies its own. The range spans NX 22 through 25 because the plugin only touches devkit APIs that no NX 23, 24 or 25 breaking-change list mentions.
+
+The lower bound stays at 22 deliberately: `novokos` has not migrated yet, and raising the floor would block it at install time. It will tighten once every consumer is on 24 or later.
+
+Only the lower bound is tested by hand today. There is no CI job pinning the floor version, so treat 22 as supported-by-inspection rather than supported-by-test.
 
 ---
 
@@ -44,17 +52,17 @@ Builds a Docker image for any NX project using its `src/docker/Dockerfile`. The 
 
 **Options**
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `registry` | `string` | — | Docker registry host |
-| `imageName` | `string` | project name | Image name |
-| `tag` | `string` | `latest` | Image tag |
-| `dockerfile` | `string` | `{projectRoot}/src/docker/Dockerfile` | Path to Dockerfile (workspace-relative) |
-| `context` | `string` | `.` | Build context (workspace-relative) |
-| `buildArgs` | `object` | — | Key/value `--build-arg` entries |
-| `labels` | `object` | — | Key/value `--label` entries |
-| `platform` | `string` | — | Target platform, e.g. `linux/amd64` |
-| `push` | `boolean` | `false` | Push image after a successful build |
+| Option       | Type      | Default                               | Description                             |
+| ------------ | --------- | ------------------------------------- | --------------------------------------- |
+| `registry`   | `string`  | —                                     | Docker registry host                    |
+| `imageName`  | `string`  | project name                          | Image name                              |
+| `tag`        | `string`  | `latest`                              | Image tag                               |
+| `dockerfile` | `string`  | `{projectRoot}/src/docker/Dockerfile` | Path to Dockerfile (workspace-relative) |
+| `context`    | `string`  | `.`                                   | Build context (workspace-relative)      |
+| `buildArgs`  | `object`  | —                                     | Key/value `--build-arg` entries         |
+| `labels`     | `object`  | —                                     | Key/value `--label` entries             |
+| `platform`   | `string`  | —                                     | Target platform, e.g. `linux/amd64`     |
+| `push`       | `boolean` | `false`                               | Push image after a successful build     |
 
 **Usage**
 
@@ -82,12 +90,12 @@ nx g @elden-core/nx-utils:setup-docker \
 
 **Options**
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `project` | `string` | — | NX project name (**required**) |
-| `appType` | `node \| nextjs \| nginx` | `node` | Selects the Dockerfile template |
-| `port` | `number` | `3000` (`80` for nginx) | Exposed port |
-| `registry` | `string` | — | Pre-fills the `docker-build` target's registry option |
+| Option     | Type                      | Default                 | Description                                           |
+| ---------- | ------------------------- | ----------------------- | ----------------------------------------------------- |
+| `project`  | `string`                  | —                       | NX project name (**required**)                        |
+| `appType`  | `node \| nextjs \| nginx` | `node`                  | Selects the Dockerfile template                       |
+| `port`     | `number`                  | `3000` (`80` for nginx) | Exposed port                                          |
+| `registry` | `string`                  | —                       | Pre-fills the `docker-build` target's registry option |
 
 **Generated files**
 
@@ -101,11 +109,11 @@ nx g @elden-core/nx-utils:setup-docker \
 
 **App type templates**
 
-| `appType` | Base image | Expects NX output at |
-|---|---|---|
-| `node` | `node:24-alpine` | `dist/apps/{project}/` |
-| `nextjs` | `node:24-alpine` | `apps/{project}/.next/standalone/` |
-| `nginx` | `nginx:1.27-alpine` | `dist/apps/{project}/` |
+| `appType` | Base image          | Expects NX output at               |
+| --------- | ------------------- | ---------------------------------- |
+| `node`    | `node:24-alpine`    | `dist/apps/{project}/`             |
+| `nextjs`  | `node:24-alpine`    | `apps/{project}/.next/standalone/` |
+| `nginx`   | `nginx:1.27-alpine` | `dist/apps/{project}/`             |
 
 > **Note:** Build the project before running docker-build:
 > `nx build my-api && nx docker-build my-api`
@@ -127,17 +135,17 @@ nx g @elden-core/nx-utils:setup-kube \
 
 **Options**
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `project` | `string` | — | NX project name (**required**) |
-| `namespace` | `string` | — | Kubernetes namespace (**required**) |
-| `registry` | `string` | — | Docker registry host (**required**) |
-| `imageName` | `string` | project name | Image name in the Deployment |
-| `port` | `number` | `3000` | Container port |
-| `replicas` | `number` | `1` | Initial replica count |
-| `withIngress` | `boolean` | `true` | Generate `ingress.yaml` |
-| `ingressHost` | `string` | `{project}.elden-core.fr` | Ingress hostname |
-| `withTls` | `boolean` | `false` | Add cert-manager TLS annotations |
+| Option        | Type      | Default                   | Description                         |
+| ------------- | --------- | ------------------------- | ----------------------------------- |
+| `project`     | `string`  | —                         | NX project name (**required**)      |
+| `namespace`   | `string`  | —                         | Kubernetes namespace (**required**) |
+| `registry`    | `string`  | —                         | Docker registry host (**required**) |
+| `imageName`   | `string`  | project name              | Image name in the Deployment        |
+| `port`        | `number`  | `3000`                    | Container port                      |
+| `replicas`    | `number`  | `1`                       | Initial replica count               |
+| `withIngress` | `boolean` | `true`                    | Generate `ingress.yaml`             |
+| `ingressHost` | `string`  | `{project}.elden-core.fr` | Ingress hostname                    |
+| `withTls`     | `boolean` | `false`                   | Add cert-manager TLS annotations    |
 
 **Generated files**
 
@@ -193,9 +201,9 @@ npx nx publish nx-utils
 
 The GitHub Actions pipeline at `.github/workflows/ci.yml` runs on every push and pull request:
 
-| Job | Trigger | Steps |
-|---|---|---|
-| `ci` | push + PR | format-check → lint → typecheck → build → test |
-| `publish` | push to `main` only | build → `npm publish dist/packages/nx-utils` |
+| Job       | Trigger             | Steps                                          |
+| --------- | ------------------- | ---------------------------------------------- |
+| `ci`      | push + PR           | format-check → lint → typecheck → build → test |
+| `publish` | push to `main` only | build → `npm publish dist/packages/nx-utils`   |
 
 Publishing requires a `NPM_TOKEN` secret configured in the repository settings.

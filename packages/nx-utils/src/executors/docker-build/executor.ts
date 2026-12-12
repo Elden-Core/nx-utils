@@ -3,17 +3,22 @@ import { spawn } from 'child_process';
 import * as path from 'path';
 import { DockerBuildExecutorSchema } from './schema.d';
 
-function buildImageRef(options: DockerBuildExecutorSchema, projectName: string): string {
+function buildImageRef(
+  options: DockerBuildExecutorSchema,
+  projectName: string,
+): string {
   const name = options.imageName ?? projectName;
   const tag = options.tag ?? 'latest';
-  return options.registry ? `${options.registry}/${name}:${tag}` : `${name}:${tag}`;
+  return options.registry
+    ? `${options.registry}/${name}:${tag}`
+    : `${name}:${tag}`;
 }
 
 function buildDockerArgs(
   options: DockerBuildExecutorSchema,
   imageRef: string,
   dockerfilePath: string,
-  contextPath: string
+  contextPath: string,
 ): string[] {
   const args = ['build', '--tag', imageRef, '--file', dockerfilePath];
 
@@ -37,7 +42,11 @@ function buildDockerArgs(
   return args;
 }
 
-function runCommand(command: string, args: string[], cwd: string): Promise<boolean> {
+function runCommand(
+  command: string,
+  args: string[],
+  cwd: string,
+): Promise<boolean> {
   return new Promise((resolve) => {
     const proc = spawn(command, args, { cwd, stdio: 'inherit', shell: false });
     proc.on('close', (code) => resolve(code === 0));
@@ -50,7 +59,7 @@ function runCommand(command: string, args: string[], cwd: string): Promise<boole
 
 export default async function runExecutor(
   options: DockerBuildExecutorSchema,
-  context: ExecutorContext
+  context: ExecutorContext,
 ): Promise<{ success: boolean }> {
   const projectName = context.projectName;
   if (!projectName) {
@@ -58,7 +67,8 @@ export default async function runExecutor(
     return { success: false };
   }
 
-  const projectRoot = context.projectsConfigurations?.projects[projectName]?.root ?? '';
+  const projectRoot =
+    context.projectsConfigurations?.projects[projectName]?.root ?? '';
   const workspaceRoot = context.root;
 
   const dockerfilePath =
@@ -71,7 +81,12 @@ export default async function runExecutor(
   logger.info(`  Dockerfile: ${dockerfilePath}`);
   logger.info(`  Context:    ${options.context ?? '.'}`);
 
-  const buildArgs = buildDockerArgs(options, imageRef, absoluteDockerfile, contextPath);
+  const buildArgs = buildDockerArgs(
+    options,
+    imageRef,
+    absoluteDockerfile,
+    contextPath,
+  );
   const buildSuccess = await runCommand('docker', buildArgs, workspaceRoot);
 
   if (!buildSuccess) {
@@ -81,7 +96,11 @@ export default async function runExecutor(
 
   if (options.push) {
     logger.info(`Pushing image: ${imageRef}`);
-    const pushSuccess = await runCommand('docker', ['push', imageRef], workspaceRoot);
+    const pushSuccess = await runCommand(
+      'docker',
+      ['push', imageRef],
+      workspaceRoot,
+    );
     if (!pushSuccess) {
       logger.error('Docker push failed');
       return { success: false };
